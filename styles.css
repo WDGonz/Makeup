@@ -287,6 +287,7 @@ section { padding: 90px 9%; }
 }
 
 .service {
+  position: relative;
   padding: 35px 25px;
   border: 1px solid #ded5ca;
   min-height: 210px;
@@ -434,6 +435,35 @@ section { padding: 90px 9%; }
   color: var(--gray);
   font-size: 14px;
   line-height: 1.8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service p {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: 16px;
+    left: 16px;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--gold);
+    background: rgba(91, 74, 58, 0.88);
+    color: var(--white);
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(23, 21, 19, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(-50% + 8px));
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+    pointer-events: none;
+  }
+
+  .service:hover p {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%);
+    transition-delay: 0s;
+  }
 }
 
 /* CONTACTO */
