@@ -260,6 +260,13 @@ section { padding: 90px 9%; }
   padding: 35px 25px;
   border: 1px solid #ded5ca;
   min-height: 210px;
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.service:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(23, 21, 19, 0.06);
 }
 
 .service-artwork {
@@ -267,6 +274,45 @@ section { padding: 90px 9%; }
   width: 100%;
   height: 130px;
   margin-bottom: 20px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.service-artwork circle,
+.service-artwork path,
+.service-artwork rect {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.service:hover .service-artwork {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.service:hover .service-artwork circle:first-of-type {
+  transform: scale(1.06);
+}
+
+.service:hover .service-artwork circle:last-of-type {
+  transform: translateY(-2px) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service,
+  .service-artwork,
+  .service-artwork circle,
+  .service-artwork path,
+  .service-artwork rect {
+    transition: none;
+  }
+
+  .service:hover,
+  .service:hover .service-artwork,
+  .service:hover .service-artwork circle:first-of-type,
+  .service:hover .service-artwork circle:last-of-type {
+    transform: none;
+  }
 }
 
 .service h3 {
