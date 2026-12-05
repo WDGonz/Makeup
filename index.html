@@ -7,18 +7,34 @@
 <title>Adriana Bordón | Makeup Artist</title>
 
 <meta name="description" content="Adriana Bordón. Maquillaje profesional, belleza, producciones editoriales y maquillaje social.">
+<meta name="theme-color" content="#171513">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adriana Bordón | Makeup Artist">
+<meta property="og:description" content="Maquillaje profesional, belleza, producciones editoriales y maquillaje social.">
+<meta property="og:locale" content="es_AR">
+
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171513'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23b99a78'%3EAB%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<header>
-  <div class="logo">ADRIANA BORDÓN</div>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-  <button class="menu-toggle" aria-label="Abrir menú"
+<header>
+  <a class="logo" href="#inicio" aria-label="Adriana Bordón, ir al inicio">ADRIANA BORDÓN</a>
+
+  <button class="menu-toggle" type="button" aria-label="Abrir menú"
     aria-expanded="false" aria-controls="site-nav">
-    ☰
+    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
   </button>
 
   <nav id="site-nav" aria-label="Navegación principal">
@@ -30,6 +46,8 @@
   </nav>
 </header>
 
+<main id="main">
+
 <!-- INICIO -->
 
 <section class="hero" id="inicio">
@@ -40,17 +58,21 @@
       Maquillaje profesional, creatividad y sensibilidad
       artística para transformar cada experiencia en algo único.
     </p>
-    <a href="#portfolio" class="btn">EXPLORAR PORTFOLIO</a>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn">EXPLORAR PORTFOLIO</a>
+      <a href="#contacto" class="btn btn-ghost">CONSULTAR</a>
+    </div>
   </div>
+  <a class="scroll-cue" href="#sobre-mi" aria-label="Ir a la siguiente sección"><span></span></a>
 </section>
 
 <!-- SOBRE MI -->
 
 <section id="sobre-mi">
   <div class="about">
-    <img src="Images/conocemitrab.jpeg" alt="Adriana Bordón">
+    <div class="about-media reveal"><img src="Images/conocemitrab.jpeg" alt="Adriana Bordón, maquilladora profesional" loading="lazy" decoding="async"></div>
 
-    <div class="about-text">
+    <div class="about-text reveal">
       <span class="eyebrow">Conocé mi trabajo</span>
       <h2 class="section-title">Adriana Bordón</h2>
 
@@ -77,87 +99,90 @@
 <!-- PORTFOLIO -->
 
 <section class="portfolio" id="portfolio">
+  <div class="section-head reveal">
   <span class="eyebrow">Trabajos realizados</span>
   <h2 class="section-title">Portfolio</h2>
 
   <p class="section-intro">
     Una selección de trabajos, estilos y propuestas de maquillaje.
   </p>
-
-  <div class="filters">
-    <button class="active" data-filter="all">Todos</button>
-    <button data-filter="social">Social</button>
-    <button data-filter="novias">Novias</button>
-    <button data-filter="quinceaneras">Quinceañeras</button>
-    <button data-filter="editorial">Editorial</button>
-    <button data-filter="artistico">Artístico</button>
-    <button data-filter="madrinas">Madrinas</button>
-    <button data-filter="egresadas">Egresadas</button>
   </div>
+
+  <div class="filters reveal" role="group" aria-label="Filtrar portfolio por categoría">
+    <button type="button" class="active" aria-pressed="true" data-filter="all">Todos</button>
+    <button type="button" aria-pressed="false" data-filter="social">Social</button>
+    <button type="button" aria-pressed="false" data-filter="novias">Novias</button>
+    <button type="button" aria-pressed="false" data-filter="quinceaneras">Quinceañeras</button>
+    <button type="button" aria-pressed="false" data-filter="editorial">Editorial</button>
+    <button type="button" aria-pressed="false" data-filter="artistico">Artístico</button>
+    <button type="button" aria-pressed="false" data-filter="madrinas">Madrinas</button>
+    <button type="button" aria-pressed="false" data-filter="egresadas">Egresadas</button>
+  </div>
+  <p class="filter-empty" hidden>Todavía no hay trabajos en esta categoría. ¡Pronto habrá novedades!</p>
 <div class="gallery">
 
-    <div class="gallery-item" data-category="social" data-images="Images/makelu1.jpeg,Images/makelu2.jpeg,Images/makelu3.jpeg">
-      <img src="Images/makelu1.jpeg" alt="Maquillaje social">
+    <div class="gallery-item reveal" data-category="social" data-images="Images/makelu1.jpeg,Images/makelu2.jpeg,Images/makelu3.jpeg">
+      <img src="Images/makelu1.jpeg" alt="Maquillaje social, look luminoso" loading="lazy" decoding="async">
       <div class="gallery-label">Maquillaje social</div>
     </div>
 
-    <div class="gallery-item" data-category="quinceaneras" data-images="Images/makesof.jpeg,Images/makesof2.jpeg,Images/makesof3.jpeg">
-      <img src="Images/makesof.jpeg" alt="Quinceañera">
+    <div class="gallery-item reveal" data-category="quinceaneras" data-images="Images/makesof.jpeg,Images/makesof2.jpeg,Images/makesof3.jpeg">
+      <img src="Images/makesof.jpeg" alt="Maquillaje para quinceañera, look suave" loading="lazy" decoding="async">
       <div class="gallery-label">Quinceañera</div>
     </div>
 
-    <div class="gallery-item" data-category="quinceaneras" data-images="Images/makebru.jpeg,Images/makebru2.jpeg,Images/makebru3.jpeg">
-      <img src="Images/makebru.jpeg" alt="Quinceañera">
+    <div class="gallery-item reveal" data-category="quinceaneras" data-images="Images/makebru.jpeg,Images/makebru2.jpeg,Images/makebru3.jpeg">
+      <img src="Images/makebru.jpeg" alt="Maquillaje para quinceañera, look glam" loading="lazy" decoding="async">
       <div class="gallery-label">Quinceañera</div>
     </div>
 
-    <div class="gallery-item" data-category="egresadas" data-images="Images/makeupnoe1.jpeg,Images/makeupnoe2.jpeg,Images/makeupnoe3.jpeg">
-      <img src="Images/makeupnoe1.jpeg" alt="Maquillaje de egresadas">
+    <div class="gallery-item reveal" data-category="egresadas" data-images="Images/makeupnoe1.jpeg,Images/makeupnoe2.jpeg,Images/makeupnoe3.jpeg">
+      <img src="Images/makeupnoe1.jpeg" alt="Maquillaje para egresada" loading="lazy" decoding="async">
       <div class="gallery-label">Egresadas</div>
     </div>
 
-    <div class="gallery-item" data-category="editorial" data-images="Images/makeup1.jpeg,Images/makeup2.jpeg,Images/makeup3.jpeg">
-      <img src="Images/makeup1.jpeg" alt="Maquillaje editorial">
+    <div class="gallery-item reveal" data-category="editorial" data-images="Images/makeup1.jpeg,Images/makeup2.jpeg,Images/makeup3.jpeg">
+      <img src="Images/makeup1.jpeg" alt="Maquillaje editorial, producción fotográfica" loading="lazy" decoding="async">
       <div class="gallery-label">Editorial</div>
     </div>
 
-    <div class="gallery-item" data-category="social" data-images="Images/makeana1.jpeg,Images/makeana2.jpeg,Images/makeana5.jpeg">
-      <img src="Images/makeana1.jpeg" alt="Maquillaje profesional">
-      <div class="gallery-label">Maquillaje Social</div>
+    <div class="gallery-item reveal" data-category="social" data-images="Images/makeana1.jpeg,Images/makeana2.jpeg,Images/makeana5.jpeg">
+      <img src="Images/makeana1.jpeg" alt="Maquillaje social profesional" loading="lazy" decoding="async">
+      <div class="gallery-label">Maquillaje social</div>
     </div>
 
-    <div class="gallery-item" data-category="novias" data-images="Images/make1.jpeg,Images/make2.jpeg,Images/make3.jpeg">
-      <img src="Images/make1.jpeg" alt="Maquillaje de novias">
+    <div class="gallery-item reveal" data-category="novias" data-images="Images/make1.jpeg,Images/make2.jpeg,Images/make3.jpeg">
+      <img src="Images/make1.jpeg" alt="Maquillaje de novia" loading="lazy" decoding="async">
       <div class="gallery-label">Novias</div>
     </div>
 
-    <div class="gallery-item" data-category="egresadas" data-images="Images/makke1.jpeg,Images/makke2.jpeg,Images/makke3.jpeg">
-      <img src="Images/makke1.jpeg" alt="Egresadas">
+    <div class="gallery-item reveal" data-category="egresadas" data-images="Images/makke1.jpeg,Images/makke2.jpeg,Images/makke3.jpeg">
+      <img src="Images/makke1.jpeg" alt="Maquillaje para egresadas" loading="lazy" decoding="async">
       <div class="gallery-label">Egresadas</div>
     </div>
 
-    <div class="gallery-item" data-category="social" data-images="Images/makega1.jpeg,Images/makega2.jpeg,Images/makega3.jpeg">
-      <img src="Images/makega1.jpeg" alt="Maquillaje Social">
-      <div class="gallery-label">Maquillaje Social</div>
+    <div class="gallery-item reveal" data-category="social" data-images="Images/makega1.jpeg,Images/makega2.jpeg,Images/makega3.jpeg">
+      <img src="Images/makega1.jpeg" alt="Maquillaje social, look de fiesta" loading="lazy" decoding="async">
+      <div class="gallery-label">Maquillaje social</div>
     </div>
 
-    <div class="gallery-item" data-category="madrinas" data-images="Images/makejean.jpeg,Images/makejean2.jpeg,Images/makejean3.jpeg">
-      <img src="Images/makejean.jpeg" alt="Madrinas">
+    <div class="gallery-item reveal" data-category="madrinas" data-images="Images/makejean.jpeg,Images/makejean2.jpeg,Images/makejean3.jpeg">
+      <img src="Images/makejean.jpeg" alt="Maquillaje para madrina, look clásico" loading="lazy" decoding="async">
       <div class="gallery-label">Madrinas</div>
     </div>
 
-    <div class="gallery-item" data-category="madrinas" data-images="Images/makesra1.jpeg,Images/makesra2.jpeg,Images/makesra3.jpeg">
-      <img src="Images/makesra1.jpeg" alt="Madrinas">
+    <div class="gallery-item reveal" data-category="madrinas" data-images="Images/makesra1.jpeg,Images/makesra2.jpeg,Images/makesra3.jpeg">
+      <img src="Images/makesra1.jpeg" alt="Maquillaje para madrina, look elegante" loading="lazy" decoding="async">
       <div class="gallery-label">Madrinas</div>
     </div>
 
-    <div class="gallery-item" data-category="madrinas" data-images="Images/makero1.jpeg,Images/makero2.jpeg,Images/makero3.jpeg">
-      <img src="Images/makero1.jpeg" alt="Madrinas">
+    <div class="gallery-item reveal" data-category="madrinas" data-images="Images/makero1.jpeg,Images/makero2.jpeg,Images/makero3.jpeg">
+      <img src="Images/makero1.jpeg" alt="Maquillaje para madrina, look natural" loading="lazy" decoding="async">
       <div class="gallery-label">Madrinas</div>
     </div>
 
-    <div class="gallery-item" data-category="editorial" data-images="Images/makejo2.jpeg,Images/makejo3.jpeg,Images/makejo4.jpeg">
-      <img src="Images/makejo2.jpeg" alt="Maquillaje editorial">
+    <div class="gallery-item reveal" data-category="editorial" data-images="Images/makejo2.jpeg,Images/makejo3.jpeg,Images/makejo4.jpeg">
+      <img src="Images/makejo2.jpeg" alt="Maquillaje editorial, estilo artístico" loading="lazy" decoding="async">
       <div class="gallery-label">Editorial</div>
     </div>
 
@@ -168,12 +193,14 @@
 <!-- SERVICIOS -->
 
 <section id="servicios">
+  <div class="section-head reveal">
   <span class="eyebrow">Propuestas profesionales</span>
   <h2 class="section-title">Servicios</h2>
+  </div>
 
   <div class="services-grid">
 
-    <div class="service">
+    <div class="service reveal" tabindex="0">
       <svg class="service-artwork" viewBox="0 0 320 180" aria-hidden="true">
         <circle cx="87" cy="90" r="52" fill="#d9bda5"/>
         <circle cx="87" cy="90" r="35" fill="#f6f1eb"/>
@@ -190,7 +217,7 @@
       </p>
     </div>
 
-    <div class="service">
+    <div class="service reveal" tabindex="0">
       <svg class="service-artwork" viewBox="0 0 320 180" aria-hidden="true">
         <path d="M73 144c-10-37-4-78 24-103 29-26 75-25 104 1 25 23 32 61 19 102" fill="#d9bda5"/>
         <path d="M87 143c-6-28-3-56 13-76 17-22 48-30 70-18 25 14 33 47 20 73-8 17-23 27-44 31l-2 17h-48l-9-27Z" fill="#f6f1eb" stroke="#171513" stroke-width="3" stroke-linejoin="round"/>
@@ -207,7 +234,7 @@
       </p>
     </div>
 
-    <div class="service">
+    <div class="service reveal" tabindex="0">
       <svg class="service-artwork" viewBox="0 0 320 180" aria-hidden="true">
         <rect x="61" y="46" width="146" height="100" rx="4" fill="#d9bda5" stroke="#171513" stroke-width="3"/>
         <circle cx="134" cy="96" r="35" fill="#f6f1eb" stroke="#171513" stroke-width="3"/>
@@ -224,7 +251,7 @@
       </p>
     </div>
 
-    <div class="service">
+    <div class="service reveal" tabindex="0">
       <svg class="service-artwork" viewBox="0 0 320 180" aria-hidden="true">
         <path d="M37 132C20 93 47 42 94 32c34-7 54 13 65 34-24 14-35 42-29 70-35 21-77 20-93-4Z" fill="#d9bda5"/>
         <circle cx="231" cy="54" r="36" fill="#b99a78"/>
@@ -242,7 +269,7 @@
       </p>
     </div>
 
-    <div class="service">
+    <div class="service reveal" tabindex="0">
       <svg class="service-artwork" viewBox="0 0 320 180" aria-hidden="true">
         <path d="M69 60h182v92H69z" fill="#d9bda5" stroke="#171513" stroke-width="3" stroke-linejoin="round"/>
         <path d="m69 60 31-27h182l-31 27H69Z" fill="#c47d70" stroke="#171513" stroke-width="3" stroke-linejoin="round"/>
@@ -258,7 +285,7 @@
       </p>
     </div>
 
-    <div class="service">
+    <div class="service reveal" tabindex="0">
       <svg class="service-artwork" viewBox="0 0 320 180" aria-hidden="true">
         <circle cx="100" cy="70" r="30" fill="#d9bda5"/>
         <circle cx="220" cy="70" r="30" fill="#c47d70"/>
@@ -284,7 +311,7 @@
 
   <div class="contact-grid">
 
-    <div>
+    <div class="reveal">
       <span class="eyebrow">Conectemos</span>
       <h2 class="section-title">Hablemos de tu proyecto.</h2>
 
@@ -301,16 +328,19 @@
       </p>
     </div>
 
-    <form id="contactForm" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias.html">
+    <form id="contactForm" class="reveal" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias.html">
       <input type="hidden" name="form-name" value="contacto">
       <p class="visually-hidden"><label>No completar este campo: <input name="bot-field"></label></p>
 
+      <label class="visually-hidden" for="nombre">Nombre y apellido</label>
       <input type="text" id="nombre" name="nombre" autocomplete="name"
         placeholder="Nombre y apellido" required>
 
+      <label class="visually-hidden" for="email">Correo electrónico</label>
       <input type="email" id="email" name="email" autocomplete="email"
         placeholder="Correo electrónico" required>
 
+      <label class="visually-hidden" for="tipo">Motivo de contacto</label>
       <select id="tipo" name="tipo" required>
         <option value="">Motivo de contacto</option>
         <option value="Consulta por servicios">Consulta por servicios</option>
@@ -321,6 +351,7 @@
         <option value="Otro">Otro</option>
       </select>
 
+      <label class="visually-hidden" for="mensaje">Mensaje</label>
       <textarea id="mensaje" name="mensaje"
         placeholder="Contame sobre tu consulta o proyecto..."
         required></textarea>
@@ -333,6 +364,8 @@
 
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="logo">ADRIANA BORDÓN</div>
@@ -347,7 +380,19 @@
   <p>© 2026 Adriana Bordón · Makeup Artist</p>
 </footer>
 
-<script src="script.js" defer></script>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Galería ampliada" hidden>
+  <button type="button" class="lightbox-close" aria-label="Cerrar galería">&times;</button>
+  <button type="button" class="lightbox-nav prev" aria-label="Imagen anterior">&#8249;</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="lightbox-nav next" aria-label="Imagen siguiente">&#8250;</button>
+</div>
+
+<button type="button" class="back-to-top" aria-label="Volver arriba">&#8593;</button>
+
+<script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 
 </body>
 </html>
