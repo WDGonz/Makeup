@@ -11,7 +11,7 @@
   --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 80px;
+  --header-h: 72px;
 }
 
 * {
@@ -1111,7 +1111,7 @@ body.lightbox-open { overflow: hidden; }
 /* ADAPTABLE */
 
 @media (max-width: 900px) {
-  :root { --header-h: 70px; }
+  :root { --header-h: 76px; }
 
   .menu-toggle { display: grid; }
 
