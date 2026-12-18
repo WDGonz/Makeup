@@ -14,7 +14,16 @@
 <meta property="og:description" content="Maquillaje profesional, belleza, producciones editoriales y maquillaje social.">
 <meta property="og:locale" content="es_AR">
 
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch (error) {
+    console.warn('No se pudo recuperar el tema guardado.', error);
+  }
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171513'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23b99a78'%3EAB%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +41,17 @@
 
 <header>
   <a class="logo" href="#inicio" aria-label="Adriana Bordón, ir al inicio">ADRIANA BORDÓN</a>
+
+  <button class="theme-toggle" type="button" aria-label="Activar modo oscuro"
+    aria-pressed="false" title="Activar modo oscuro">
+    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/>
+    </svg>
+    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+    </svg>
+  </button>
 
   <button class="menu-toggle" type="button" aria-label="Abrir menú"
     aria-expanded="false" aria-controls="site-nav">

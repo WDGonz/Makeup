@@ -2,6 +2,46 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------------------------------------------------------------
+// TEMA CLARO / OSCURO
+// ---------------------------------------------------------------
+const themeToggle = document.querySelector('.theme-toggle');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+let themeTransitionTimeout;
+
+const setTheme = (theme, persist = false) => {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.setAttribute('aria-label', isDark ? 'Activar modo claro' : 'Activar modo oscuro');
+  themeToggle.title = isDark ? 'Activar modo claro' : 'Activar modo oscuro';
+  themeMeta.setAttribute('content', isDark ? '#171513' : '#f6f1eb');
+
+  if (persist) {
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch (error) {
+      console.warn('No se pudo guardar la preferencia de tema.', error);
+    }
+  }
+};
+
+setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+
+  if (!prefersReducedMotion()) {
+    document.documentElement.classList.add('theme-transition');
+    window.clearTimeout(themeTransitionTimeout);
+    themeTransitionTimeout = window.setTimeout(() => {
+      document.documentElement.classList.remove('theme-transition');
+    }, 450);
+  }
+
+  setTheme(nextTheme, true);
+});
+
+// ---------------------------------------------------------------
 // MENÚ MÓVIL
 // ---------------------------------------------------------------
 const header = document.querySelector('header');
